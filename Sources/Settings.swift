@@ -135,7 +135,7 @@ struct SettingsView: View {
                 .font(.caption).foregroundStyle(.secondary)
             HStack {
                 if !Distribution.appStore { Button("Check for Updates…") { Task { await Updater.check(manual: true) } } }
-                Button("Website") { NSWorkspace.shared.open(URL(string: "https://ai.itzkin.com/elrange.html")!) }
+                Button("Website") { NSWorkspace.shared.open(URL(string: "https://ai.itzkin.com/elrange")!) }
                 if Donation.enabled { Button("Support on Ko-fi") { NSWorkspace.shared.open(Donation.page) } }
             }
         }

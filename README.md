@@ -7,7 +7,7 @@ Keyboard shortcuts, drag to snap, cascade, marked windows in priority order, and
 
 <p align="center">
   <a href="https://github.com/eladitz/elrange/releases/latest/download/Elrange.dmg"><b>Download for Mac</b></a> ·
-  <a href="https://ai.itzkin.com/elrange.html">Website</a> ·
+  <a href="https://ai.itzkin.com/elrange">Website</a> ·
   <a href="https://ko-fi.com/eladitzkin">Support on Ko-fi ☕</a>
 </p>
 
