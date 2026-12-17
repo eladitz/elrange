@@ -48,6 +48,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var settings: SettingsModel?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        LoginItem.runCommand()
         Self.shared = self
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         item.button?.image = NSImage(systemSymbolName: "rectangle.split.2x2", accessibilityDescription: "Elrange")
@@ -165,7 +166,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
             return
         }
-        if AX.trusted { Snapper.shared.start(); Switcher.shared.start() } else { showPermission() }
+        if AX.trusted { Snapper.shared.start(); Switcher.shared.start(); LoginItem.offerOnce() } else { showPermission() }
     }
 
     // MARK: Permission
@@ -181,6 +182,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 NSApp.windows.first { $0.title == "Welcome to Elrange" }?.close()
                 Snapper.shared.start()
                 Switcher.shared.start()
+                LoginItem.offerOnce()
                 HUD.show("Elrange is ready", "Try ⌃⌥← and ⌃⌥→, or drag a window to a screen edge", detail: nil)
             }
         }

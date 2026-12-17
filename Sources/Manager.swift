@@ -2,7 +2,6 @@
 // arrangements. Remembers each window's frame from before Elrange first moved it, for Restore.
 
 import AppKit
-import ServiceManagement
 
 @MainActor
 final class Prefs: ObservableObject {
@@ -18,8 +17,8 @@ final class Prefs: ObservableObject {
     @Published var lastScreen: String { didSet { d.set(lastScreen, forKey: "lastScreen") } }
 
     var launchAtLogin: Bool {
-        get { SMAppService.mainApp.status == .enabled }
-        set { try? newValue ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister(); objectWillChange.send() }
+        get { LoginItem.isOn }
+        set { LoginItem.set(newValue); objectWillChange.send() }
     }
 
     private init() {
